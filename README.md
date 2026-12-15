@@ -6,6 +6,9 @@ Every function in this repository implements standard, auditable public exchange
 
 [![CI](https://github.com/aizou26/perp-math/actions/workflows/ci.yml/badge.svg)](https://github.com/aizou26/perp-math/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![BTC AHR999](https://perptool.com/api/badge/ahr999)](https://perptool.com/en/tools/macro-liquidity)
+[![BTC Max Pain](https://perptool.com/api/badge/max-pain?asset=BTC)](https://perptool.com/en/tools/options-max-pain)
+[![BTC L/S & Premium](https://perptool.com/api/badge/sentiment?asset=BTC)](https://perptool.com/en/tools/market-sentiment)
 
 ---
 
