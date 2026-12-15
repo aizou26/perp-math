@@ -1,0 +1,35 @@
+{
+  "name": "perp-math",
+  "version": "1.0.0",
+  "description": "Zero-dependency perpetual futures liquidation, funding-rate arbitrage, Martingale/Grid stress-test, inverse ETF decay, and AHR999 formulas in Python & TypeScript.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://perptool.com/en",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aizou26/perp-math.git"
+  },
+  "keywords": [
+    "perpetual-futures",
+    "crypto",
+    "liquidation-price",
+    "funding-rate",
+    "arbitrage",
+    "martingale",
+    "grid-trading",
+    "inverse-etf",
+    "ahr999",
+    "derivatives",
+    "okx",
+    "binance",
+    "hyperliquid"
+  ],
+  "exports": {
+    ".": "./ts/index.ts"
+  },
+  "scripts": {
+    "test:ts": "node --experimental-strip-types --test ts/index.test.ts",
+    "test:py": "python3 -m unittest discover -s python -v",
+    "test": "npm run test:py && npm run test:ts"
+  }
+}
