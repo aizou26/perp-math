@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>perp-math — Zero-Dependency Perpetual Futures & Derivatives Math (Python & TypeScript)</title>
+  <meta name="description" content="Open-source MIT math formulas for crypto perpetual futures liquidation, 4-leg funding rate arbitrage, inverse ETF decay, options max pain, Mayer Multiple & AHR999. Built by PerpTool." />
+  <style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; color: #0f172a; line-height: 1.6; background: #fff; }
+    header { border-bottom: 1px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 28px; }
+    h1 { font-size: 2rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    h2 { font-size: 1.3rem; margin-top: 32px; border-bottom: 1px solid #f1f5f9; padding-bottom: 6px; }
+    p.lead { color: #475569; margin: 0 0 14px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .badges img { height: 22px; }
+    .cta { display: inline-block; margin-top: 14px; margin-right: 10px; padding: 9px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .cta-primary { background: #0f172a; color: #fff; }
+    .cta-secondary { border: 1px solid #cbd5e1; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 10px 8px; text-align: left; }
+    th { background: #f8fafc; font-weight: 600; }
+    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 0.88em; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 0.86rem; }
+    pre code { background: transparent; padding: 0; color: inherit; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; }
+    .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+    .card h3 { margin: 0 0 6px; font-size: 1rem; }
+    .card a { color: #047857; text-decoration: none; font-weight: 600; }
+    .card a:hover { text-decoration: underline; }
+    footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 0.85rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>perp-math (v1.1.0)</h1>
+    <p class="lead">Zero-dependency perpetual futures, inverse ETF decay, options max pain &amp; BTC cycle formulas in <strong>Python 3.10+</strong> and <strong>TypeScript / ESM</strong>. Maintained by <a href="https://perptool.com/en" style="color:#047857;font-weight:600;">PerpTool.com</a>.</p>
+    <div class="badges">
+      <a href="https://perptool.com/en/tools/hyperliquid-whales"><img src="https://perptool.com/api/badge/hl-whales" alt="Hyperliquid Whales Live" /></a>
+      <a href="https://perptool.com/en/tools/btc-cycle-indicators"><img src="https://perptool.com/api/badge/cycle" alt="BTC Cycle Checklist Live" /></a>
+      <a href="https://perptool.com/en/tools/macro-liquidity"><img src="https://perptool.com/api/badge/ahr999" alt="BTC AHR999 Live" /></a>
+      <a href="https://perptool.com/en/tools/options-max-pain"><img src="https://perptool.com/api/badge/max-pain?asset=BTC" alt="BTC Max Pain Live" /></a>
+      <a href="https://perptool.com/en/tools/market-sentiment"><img src="https://perptool.com/api/badge/sentiment?asset=BTC" alt="BTC L/S & Coinbase Premium" /></a>
+    </div>
+    <div>
+      <a class="cta cta-primary" href="https://perptool.com/en">Open All 12 Live Web Calculators &rarr;</a>
+      <a class="cta cta-secondary" href="https://github.com/aizou26/perp-math">View Source on GitHub</a>
+    </div>
+  </header>
+
+  <h2>Formula Catalog (Python &amp; TypeScript Parity)</h2>
+  <table>
+    <thead>
+      <tr><th>Function</th><th>Use Case</th><th>Live Browser Tool</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>isolated_liquidation_price</code></td><td>Linear USDT isolated long/short liquidation price with MMR</td><td><a href="https://perptool.com/en/tools/futures-calculator">Futures Risk Calculator</a></td></tr>
+      <tr><td><code>risk_position_size</code></td><td>2% fixed-risk notional sizing net of round-trip taker fees</td><td><a href="https://perptool.com/en/tools/futures-calculator">Futures Risk Calculator</a></td></tr>
+      <tr><td><code>funding_rate_arbitrage</code></td><td>4-leg cross-exchange funding arb net APR &amp; break-even days</td><td><a href="https://perptool.com/en/tools/funding-rate-arbitrage">Funding Arb Scanner</a></td></tr>
+      <tr><td><code>inverse_etf_volatility_decay</code></td><td>Continuous-time variance drag for -2x/-3x ETFs (SNDQ, MSTZ, NVD, SQQQ)</td><td><a href="https://perptool.com/en/tools/short-stock-calculator">Short Stock Cost Calc</a></td></tr>
+      <tr><td><code>whipsaw_leveraged_etf_return</code></td><td>Exact multi-day path-dependent tracking gap on leveraged ETFs</td><td><a href="https://perptool.com/en/tools/short-stock-calculator">Short Stock Cost Calc</a></td></tr>
+      <tr><td><code>simulate_martingale_grid</code></td><td>Layer-by-layer Martingale/Grid blended entry &amp; pre-fill liquidation check</td><td><a href="https://perptool.com/en/tools/grid-martingale-simulator">Martingale Simulator</a></td></tr>
+      <tr><td><code>options_max_pain</code></td><td>Expiration Max Pain strike &amp; Put/Call OI ratio solver</td><td><a href="https://perptool.com/en/tools/options-max-pain">Options Max Pain</a></td></tr>
+      <tr><td><code>mayer_multiple</code> / <code>ahr999_index</code></td><td>Bitcoin Mayer Multiple (200D SMA) &amp; AHR999 cycle valuation zones</td><td><a href="https://perptool.com/en/tools/btc-cycle-indicators">BTC Cycle Checklist</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Quick Example (Python 3.10+)</h2>
+  <pre><code>from perp_math import (
+    funding_rate_arbitrage,
+    inverse_etf_volatility_decay,
+    options_max_pain,
+    OptionStrikeOI,
+    whipsaw_leveraged_etf_return,
+)
+
+# Compare -2x ETF whipsaw drag on a +10% / -9.09% flat two-day swing
+print(whipsaw_leveraged_etf_return([0.10, -1/11], leverage_multiple=-2.0))
+# -&gt; {'underlying_return_pct': 0.0, 'etf_return_pct': -5.45, 'tracking_gap_pct': -5.45}
+
+# Solve options expiration Max Pain
+print(options_max_pain([
+    OptionStrikeOI(80_000, call_oi=10, put_oi=120),
+    OptionStrikeOI(90_000, call_oi=80, put_oi=90),
+    OptionStrikeOI(100_000, call_oi=150, put_oi=20),
+]))</code></pre>
+
+  <h2>12 Ad-Free Interactive Tools on PerpTool.com</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Trading Costs &amp; Tokenized Stocks</h3>
+      <p><a href="https://perptool.com/en/tools/fee-calculator">Perp Fee Calculator</a> &middot; <a href="https://perptool.com/en/tools/stock-token-compare">24/7 Stock Perps</a> &middot; <a href="https://perptool.com/en/tools/short-stock-calculator">Short Stock Decay</a> &middot; <a href="https://perptool.com/en/tools/funding-rate-arbitrage">Funding Arb</a></p>
+    </div>
+    <div class="card">
+      <h3>Smart Money &amp; Cycle Radars</h3>
+      <p><a href="https://perptool.com/en/tools/hyperliquid-whales">Hyperliquid Whales</a> &middot; <a href="https://perptool.com/en/tools/btc-cycle-indicators">BTC Cycle Checklist</a> &middot; <a href="https://perptool.com/en/tools/monthly-returns">Monthly Returns</a> &middot; <a href="https://perptool.com/en/tools/macro-liquidity">Macro Liquidity</a></p>
+    </div>
+    <div class="card">
+      <h3>Perp Risk &amp; Sentiment</h3>
+      <p><a href="https://perptool.com/en/tools/futures-calculator">Liquidation &amp; 2% Sizing</a> &middot; <a href="https://perptool.com/en/tools/grid-martingale-simulator">Martingale Simulator</a> &middot; <a href="https://perptool.com/en/tools/market-sentiment">L/S &amp; CB Premium</a> &middot; <a href="https://perptool.com/en/tools/options-max-pain">Options Max Pain</a></p>
+    </div>
+  </div>
+
+  <footer>
+    MIT Licensed &middot; Open-source formulas maintained by <a href="https://perptool.com/en">PerpTool.com</a> &middot; <a href="https://github.com/aizou26/perp-math">GitHub Repository</a>
+  </footer>
+</body>
+</html>

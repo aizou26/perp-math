@@ -214,3 +214,92 @@ export function ahr999Index(
     zone,
   };
 }
+
+export function mayerMultiple(
+  price: number,
+  sma200d: number
+): { mayerMultiple: number; zone: "deep_value" | "normal" | "overheated" } {
+  if (price <= 0 || sma200d <= 0) {
+    throw new Error("price and sma200d must be > 0");
+  }
+  const ratio = price / sma200d;
+  const zone = ratio < 0.8 ? "deep_value" : ratio >= 2.4 ? "overheated" : "normal";
+  return {
+    mayerMultiple: Number(ratio.toFixed(4)),
+    zone,
+  };
+}
+
+export interface OptionStrikeOI {
+  strike: number;
+  callOi: number;
+  putOi: number;
+}
+
+export interface MaxPainResult {
+  maxPainStrike: number;
+  minPayoutUsd: number;
+  putCallRatio: number;
+}
+
+export function optionsMaxPain(strikes: OptionStrikeOI[]): MaxPainResult {
+  if (strikes.length === 0) {
+    throw new Error("strikes list must not be empty");
+  }
+  let totalCalls = 0;
+  let totalPuts = 0;
+  for (const s of strikes) {
+    totalCalls += Math.max(0, s.callOi);
+    totalPuts += Math.max(0, s.putOi);
+  }
+  let bestStrike = strikes[0].strike;
+  let bestPayout = Infinity;
+  for (const cand of strikes) {
+    const sPx = cand.strike;
+    let payout = 0;
+    for (const s of strikes) {
+      payout +=
+        Math.max(0, s.callOi) * Math.max(0, sPx - s.strike) +
+        Math.max(0, s.putOi) * Math.max(0, s.strike - sPx);
+    }
+    if (payout < bestPayout) {
+      bestPayout = payout;
+      bestStrike = sPx;
+    }
+  }
+  const pcr = totalCalls > 0 ? totalPuts / totalCalls : Infinity;
+  return {
+    maxPainStrike: bestStrike,
+    minPayoutUsd: Number(bestPayout.toFixed(2)),
+    putCallRatio: Number.isFinite(pcr) ? Number(pcr.toFixed(4)) : Infinity,
+  };
+}
+
+export function whipsawLeveragedEtfReturn(
+  dailyReturns: number[],
+  leverageMultiple = -2
+): {
+  underlyingReturnPct: number;
+  etfReturnPct: number;
+  naiveMultiplePct: number;
+  trackingGapPct: number;
+} {
+  if (dailyReturns.length === 0) {
+    throw new Error("dailyReturns must not be empty");
+  }
+  let spotNav = 1;
+  let etfNav = 1;
+  for (const r of dailyReturns) {
+    spotNav *= 1 + r;
+    etfNav *= Math.max(0, 1 + leverageMultiple * r);
+  }
+  const spotRet = (spotNav - 1) * 100;
+  const etfRet = (etfNav - 1) * 100;
+  const naiveRet = leverageMultiple * spotRet;
+  return {
+    underlyingReturnPct: Number(spotRet.toFixed(2)),
+    etfReturnPct: Number(etfRet.toFixed(2)),
+    naiveMultiplePct: Number(naiveRet.toFixed(2)),
+    trackingGapPct: Number((etfRet - naiveRet).toFixed(2)),
+  };
+}

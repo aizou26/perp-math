@@ -6,6 +6,8 @@ Every function in this repository implements standard, auditable public exchange
 
 [![CI](https://github.com/aizou26/perp-math/actions/workflows/ci.yml/badge.svg)](https://github.com/aizou26/perp-math/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![HL Whales](https://perptool.com/api/badge/hl-whales)](https://perptool.com/en/tools/hyperliquid-whales)
+[![BTC Cycle](https://perptool.com/api/badge/cycle)](https://perptool.com/en/tools/btc-cycle-indicators)
 [![BTC AHR999](https://perptool.com/api/badge/ahr999)](https://perptool.com/en/tools/macro-liquidity)
 [![BTC Max Pain](https://perptool.com/api/badge/max-pain?asset=BTC)](https://perptool.com/en/tools/options-max-pain)
 [![BTC L/S & Premium](https://perptool.com/api/badge/sentiment?asset=BTC)](https://perptool.com/en/tools/market-sentiment)
@@ -19,11 +21,29 @@ Every function in this repository implements standard, auditable public exchange
 | `isolated_liquidation_price` / `isolatedLiquidationPrice` | Linear USDT-margined isolated liquidation price (`long` / `short`) with maintenance margin rate (`MMR`) | [Futures Risk & Liquidation Calculator](https://perptool.com/en/tools/futures-calculator) |
 | `risk_position_size` / `riskPositionSize` | Fixed-fractional position sizing (e.g. 2% max account risk) adjusted for round-trip taker fees | [Futures Risk & Liquidation Calculator](https://perptool.com/en/tools/futures-calculator) |
 | `funding_rate_arbitrage` / `fundingRateArbitrage` | Cross-exchange delta-neutral funding arb net APR & break-even holding days after all **4 execution legs + slippage** | [Funding Rate Arbitrage Calculator](https://perptool.com/en/tools/funding-rate-arbitrage) |
-| `inverse_etf_volatility_decay` / `inverseEtfVolatilityDecay` | Daily-reset leveraged / inverse ETF geometric volatility drag (`-2x` / `-3x` like SQQQ, TSLQ) + expense ratio | [Short Stock & Inverse ETF Cost Calculator](https://perptool.com/en/tools/short-stock-calculator) |
+| `inverse_etf_volatility_decay` / `inverseEtfVolatilityDecay` | Continuous-time daily-reset leveraged / inverse ETF variance drag (`-2x` / `-3x` like SNDQ, MSTZ, NVD, TSLQ, SQQQ) | [Short Stock & Inverse ETF Cost Calculator](https://perptool.com/en/tools/short-stock-calculator) |
+| `whipsaw_leveraged_etf_return` / `whipsawLeveragedEtfReturn` | Exact discrete path-dependent return & tracking gap across multi-day leveraged/inverse ETF whipsaws | [Short Stock & Inverse ETF Cost Calculator](https://perptool.com/en/tools/short-stock-calculator) |
 | `simulate_martingale_grid` / `simulateMartingaleGrid` | Layer-by-layer Martingale (`multiplier > 1`) & equal-size Futures Grid (`multiplier = 1`) blended entry, effective leverage, and pre-fill liquidation detection | [Grid & Martingale Liquidation Simulator](https://perptool.com/en/tools/grid-martingale-simulator) |
+| `options_max_pain` / `optionsMaxPain` | Expiration Max Pain strike solver & Put/Call OI ratio across option chains | [BTC/ETH Options Max Pain (Deribit + OKX)](https://perptool.com/en/tools/options-max-pain) |
+| `mayer_multiple` / `mayerMultiple` | Bitcoin Mayer Multiple (`price / 200D SMA`) & historical cycle valuation zone | [BTC Cycle Bottom/Top Checklist](https://perptool.com/en/tools/btc-cycle-indicators) |
 | `ahr999_index` / `ahr999Index` | Bitcoin AHR999 valuation index (`geo200d` × power-law genesis growth curve) & DCA zone | [Crypto Macro & AHR999 Liquidity Radar](https://perptool.com/en/tools/macro-liquidity) |
 
-Other free tools on PerpTool: [Exchange Fee Comparison](https://perptool.com/en/tools/fee-calculator) · [BTC/ETH Options Max Pain](https://perptool.com/en/tools/options-max-pain) · [24/7 Tokenized Stock Perpetuals](https://perptool.com/en/tools/stock-token-compare)
+All 12 free, ad-free browser tools on **PerpTool.com**:
+- **Core Trading & Tokenized Stocks (4)**: [Perp Fee Comparison](https://perptool.com/en/tools/fee-calculator) · [24/7 Tokenized US Stocks](https://perptool.com/en/tools/stock-token-compare) · [Short Stock & ETF Decay](https://perptool.com/en/tools/short-stock-calculator) · [Funding Rate Arbitrage](https://perptool.com/en/tools/funding-rate-arbitrage)
+- **On-Chain Smart Money & Cycle Radars (4)**: [Hyperliquid Whale Radar](https://perptool.com/en/tools/hyperliquid-whales) · [BTC Cycle Indicators](https://perptool.com/en/tools/btc-cycle-indicators) · [BTC/ETH Monthly Returns](https://perptool.com/en/tools/monthly-returns) · [Macro & ETF Liquidity](https://perptool.com/en/tools/macro-liquidity)
+- **Perp Risk & Sentiment Calculators (4)**: [Liquidation & 2% Sizing](https://perptool.com/en/tools/futures-calculator) · [Grid & Martingale Simulator](https://perptool.com/en/tools/grid-martingale-simulator) · [Long/Short & Coinbase Premium](https://perptool.com/en/tools/market-sentiment) · [Options Max Pain](https://perptool.com/en/tools/options-max-pain)
+
+---
+
+## Free Live Market SVG Badges (Copy-Paste for Any README)
+
+```markdown
+[![HL Whales](https://perptool.com/api/badge/hl-whales)](https://perptool.com/en/tools/hyperliquid-whales)
+[![BTC Cycle](https://perptool.com/api/badge/cycle)](https://perptool.com/en/tools/btc-cycle-indicators)
+[![BTC AHR999](https://perptool.com/api/badge/ahr999)](https://perptool.com/en/tools/macro-liquidity)
+[![BTC Max Pain](https://perptool.com/api/badge/max-pain?asset=BTC)](https://perptool.com/en/tools/options-max-pain)
+[![BTC L/S & Premium](https://perptool.com/api/badge/sentiment?asset=BTC)](https://perptool.com/en/tools/market-sentiment)
+```
 
 ---
 

@@ -221,3 +221,78 @@ def ahr999_index(btc_price: float, daily_closes_200d: list[float], days_since_ge
         "exp_valuation": round(exp_val, 2),
         "zone": zone,
     }
+
+
+def mayer_multiple(price: float, sma_200d: float) -> dict[str, float | str]:
+    """Compute the Bitcoin Mayer Multiple (spot price / 200-day simple moving average)."""
+    if price <= 0 or sma_200d <= 0:
+        raise ValueError("price and sma_200d must be > 0")
+    ratio = price / sma_200d
+    zone = "deep_value" if ratio < 0.8 else ("overheated" if ratio >= 2.4 else "normal")
+    return {
+        "mayer_multiple": round(ratio, 4),
+        "zone": zone,
+    }
+
+
+@dataclass(frozen=True)
+class OptionStrikeOI:
+    strike: float
+    call_oi: float
+    put_oi: float
+
+
+@dataclass(frozen=True)
+class MaxPainResult:
+    max_pain_strike: float
+    min_payout_usd: float
+    put_call_ratio: float
+
+
+def options_max_pain(strikes: list[OptionStrikeOI]) -> MaxPainResult:
+    """Solve the expiration Max Pain strike that minimizes total in-the-money option writer payout."""
+    if not strikes:
+        raise ValueError("strikes list must not be empty")
+    total_calls = sum(max(0.0, s.call_oi) for s in strikes)
+    total_puts = sum(max(0.0, s.put_oi) for s in strikes)
+    best_strike = strikes[0].strike
+    best_payout = math.inf
+    for cand in strikes:
+        s_px = cand.strike
+        payout = sum(
+            max(0.0, s.call_oi) * max(0.0, s_px - s.strike)
+            + max(0.0, s.put_oi) * max(0.0, s.strike - s_px)
+            for s in strikes
+        )
+        if payout < best_payout:
+            best_payout = payout
+            best_strike = s_px
+    pcr = (total_puts / total_calls) if total_calls > 0 else math.inf
+    return MaxPainResult(
+        max_pain_strike=best_strike,
+        min_payout_usd=round(best_payout, 2),
+        put_call_ratio=round(pcr, 4) if math.isfinite(pcr) else math.inf,
+    )
+
+
+def whipsaw_leveraged_etf_return(
+    daily_returns: list[float],
+    leverage_multiple: float = -2.0,
+) -> dict[str, float]:
+    """Compute exact discrete path-dependent return and tracking gap for a daily-reset leveraged/inverse ETF."""
+    if not daily_returns:
+        raise ValueError("daily_returns must not be empty")
+    spot_nav = 1.0
+    etf_nav = 1.0
+    for r in daily_returns:
+        spot_nav *= 1.0 + r
+        etf_nav *= max(0.0, 1.0 + leverage_multiple * r)
+    spot_ret = (spot_nav - 1.0) * 100.0
+    etf_ret = (etf_nav - 1.0) * 100.0
+    naive_ret = leverage_multiple * spot_ret
+    return {
+        "underlying_return_pct": round(spot_ret, 2),
+        "etf_return_pct": round(etf_ret, 2),
+        "naive_multiple_pct": round(naive_ret, 2),
+        "tracking_gap_pct": round(etf_ret - naive_ret, 2),
+    }

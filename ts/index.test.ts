@@ -6,8 +6,11 @@ import {
   fundingRateArbitrage,
   inverseEtfVolatilityDecay,
   isolatedLiquidationPrice,
+  mayerMultiple,
+  optionsMaxPain,
   riskPositionSize,
   simulateMartingaleGrid,
+  whipsawLeveragedEtfReturn,
 } from "./index.ts";
 
 test("isolatedLiquidationPrice matches long/short formulas and guards inputs", () => {
@@ -96,4 +99,23 @@ test("ahr999Index and VENUE_FEES match Python", () => {
   assert.equal(res.geo200d, 60_000);
   assert.ok(["bottom", "dca", "wait"].includes(res.zone));
   assert.deepEqual(Object.keys(VENUE_FEES).sort(), ["binance", "bitget", "bybit", "hyperliquid", "okx"]);
+});
+
+test("mayerMultiple, optionsMaxPain and whipsawLeveragedEtfReturn match Python", () => {
+  const mm = mayerMultiple(44_000, 60_000);
+  assert.equal(mm.mayerMultiple, 0.7333);
+  assert.equal(mm.zone, "deep_value");
+
+  const mp = optionsMaxPain([
+    { strike: 80_000, callOi: 10, putOi: 120 },
+    { strike: 90_000, callOi: 80, putOi: 90 },
+    { strike: 100_000, callOi: 150, putOi: 20 },
+  ]);
+  assert.equal(mp.maxPainStrike, 90_000);
+  assert.equal(mp.putCallRatio, Number((230 / 240).toFixed(4)));
+
+  const whip = whipsawLeveragedEtfReturn([0.1, -1 / 11], -2);
+  assert.equal(whip.underlyingReturnPct, 0);
+  assert.equal(whip.etfReturnPct, -5.45);
+  assert.equal(whip.trackingGapPct, -5.45);
 });

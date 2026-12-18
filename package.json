@@ -1,7 +1,7 @@
 {
   "name": "perp-math",
-  "version": "1.0.0",
-  "description": "Zero-dependency perpetual futures liquidation, funding-rate arbitrage, Martingale/Grid stress-test, inverse ETF decay, and AHR999 formulas in Python & TypeScript.",
+  "version": "1.1.0",
+  "description": "Zero-dependency perpetual futures liquidation, funding-rate arbitrage, Martingale/Grid stress-test, inverse ETF decay, options max pain, Mayer Multiple, and AHR999 formulas in Python & TypeScript.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://perptool.com/en",

@@ -3,12 +3,16 @@ import unittest
 
 from perp_math import (
     VENUE_FEES,
+    OptionStrikeOI,
     ahr999_index,
     funding_rate_arbitrage,
     inverse_etf_volatility_decay,
     isolated_liquidation_price,
+    mayer_multiple,
+    options_max_pain,
     risk_position_size,
     simulate_martingale_grid,
+    whipsaw_leveraged_etf_return,
 )
 
 
@@ -123,6 +127,26 @@ class TestPerpMath(unittest.TestCase):
         self.assertIn(res["zone"], ("bottom", "dca", "wait"))
         self.assertGreater(res["ahr999"], 0.0)
         self.assertEqual(set(VENUE_FEES.keys()), {"okx", "binance", "bybit", "bitget", "hyperliquid"})
+
+    def test_mayer_multiple_max_pain_and_whipsaw(self) -> None:
+        mm = mayer_multiple(44_000, 60_000)
+        self.assertEqual(mm["mayer_multiple"], 0.7333)
+        self.assertEqual(mm["zone"], "deep_value")
+
+        mp = options_max_pain(
+            [
+                OptionStrikeOI(80_000, call_oi=10, put_oi=120),
+                OptionStrikeOI(90_000, call_oi=80, put_oi=90),
+                OptionStrikeOI(100_000, call_oi=150, put_oi=20),
+            ]
+        )
+        self.assertEqual(mp.max_pain_strike, 90_000)
+        self.assertAlmostEqual(mp.put_call_ratio, 230 / 240, places=4)
+
+        whip = whipsaw_leveraged_etf_return([0.10, -1.0 / 11.0], leverage_multiple=-2.0)
+        self.assertEqual(whip["underlying_return_pct"], 0.0)
+        self.assertEqual(whip["etf_return_pct"], -5.45)
+        self.assertEqual(whip["tracking_gap_pct"], -5.45)
 
 
 if __name__ == "__main__":
